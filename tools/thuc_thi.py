@@ -16,6 +16,7 @@ os.environ["SHIPFEE_DB"] = str(Path(tempfile.mkdtemp()) / "thucthi.db")
 
 from fastapi.testclient import TestClient  # noqa: E402
 
+sys.stdout.reconfigure(encoding="utf-8")
 from app import __version__  # noqa: E402
 from app.main import app  # noqa: E402
 from tools.ca_kiem_thu import TC  # noqa: E402

@@ -9,9 +9,12 @@ KC_TOI_DA = Decimal("100")
 
 def _so(x) -> Decimal:
     try:
-        return Decimal(str(x))
+        d = Decimal(str(x))
     except Exception as e:  # chuỗi không phải số
         raise LoiNghiepVu("Dữ liệu không phải số") from e
+    if not d.is_finite():                        # "NaN", "Infinity" (Issue: HTTP 500 khi nhập NaN)
+        raise LoiNghiepVu("Dữ liệu không phải số")
+    return d
 
 
 def _lam_tron_len(x: Decimal) -> int:

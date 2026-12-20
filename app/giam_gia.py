@@ -41,7 +41,7 @@ def ap_dung_giam_gia(phi_goc: int, hang: str, ma: MaGiamGia | None, gia_tri_don:
     phi_sau_hang = phi_goc - giam_hang
     giam_ma = 0
     if ma is not None:                                                  # (4)
-        if ngay >= ma.han_dung:                                         # (5)  R04.3
+        if ngay > ma.han_dung:                                          # (5)  R04.3
             raise LoiNghiepVu("Mã giảm giá đã hết hạn")                 # (6)
         if ma.luot_con <= 0:                                            # (7)  R04.4
             raise LoiNghiepVu("Mã giảm giá đã hết lượt sử dụng")        # (8)

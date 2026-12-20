@@ -1,0 +1,56 @@
+# CI ShipFee – chạy kiểm thử đơn vị (pytest + coverage) và kiểm thử API (Newman) mỗi lần push / pull request.
+name: CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: pytest + đo bao phủ nhánh
+        run: pytest --cov=app --cov-branch --cov-report=term --cov-report=html:reports/htmlcov --junitxml=reports/unit-junit.xml
+      - name: Lưu báo cáo kiểm thử đơn vị và độ bao phủ
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-report
+          path: reports/
+
+  api-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - run: npm install -g newman newman-reporter-htmlextra
+      - name: Khởi động ShipFee (môi trường test)
+        env:
+          SHIPFEE_ENV: test
+          SHIPFEE_DB: /tmp/shipfee-ci.db
+        run: |
+          nohup uvicorn app.main:app --host 127.0.0.1 --port 8000 > uvicorn.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/api/health && break; sleep 1; done
+      - name: Newman – 26 kịch bản API
+        run: >
+          newman run tests/api/shipfee.postman_collection.json -e tests/api/local.postman_environment.json
+          --reporters cli,htmlextra --reporter-htmlextra-export reports/newman-report.html
+      - name: Lưu báo cáo Newman
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-report
+          path: reports/

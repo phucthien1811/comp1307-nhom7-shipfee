@@ -1,0 +1,13 @@
+ma,khoang_cach,mong_doi,ghi_chu
+KC01,0,LOI,BVA biên dưới ngoài (0)
+KC02,0.1,0,BVA biên dưới trong
+KC03,4.9,0,BVA mốc 5 km – δ
+KC04,5.0,0,BVA mốc 5 km (không phụ phí)
+KC05,5.1,2000,BVA mốc 5 km + δ
+KC06,19.9,30000,BVA mốc 20 km – δ (15 km lẻ tính tròn lên)
+KC07,20.0,30000,BVA mốc 20 km
+KC08,20.1,33000,BVA mốc 20 km + δ
+KC09,99.9,270000,BVA biên trên – δ
+KC10,100,270000,BVA biên trên
+KC11,100.1,LOI,BVA biên trên ngoài
+KC12,-3,LOI,EP số âm

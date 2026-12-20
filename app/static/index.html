@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShipFee – Tính phí giao hàng</title>
+<style>
+  :root { --c: #1f4e79; --bg: #f5f7fa; --line: #d4dbe3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; background: var(--bg); color: #1d2733; }
+  header { background: var(--c); color: #fff; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 20px; }
+  main { max-width: 1080px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+  section.full { grid-column: 1 / -1; }
+  h2 { margin: 0 0 12px; font-size: 16px; color: var(--c); }
+  label { display: block; font-size: 13px; margin: 8px 0 3px; }
+  input, select { width: 100%; padding: 7px 8px; border: 1px solid var(--line); border-radius: 5px; font-size: 14px; }
+  button { margin-top: 12px; padding: 8px 14px; border: 0; border-radius: 5px; background: var(--c); color: #fff; cursor: pointer; font-size: 14px; }
+  button.phu { background: #5b6b7c; margin: 2px; padding: 4px 8px; font-size: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+  .loi { color: #b3261e; font-weight: 600; }
+  .kq td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .cuoi { font-weight: 700; font-size: 15px; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>ShipFee – Tính phí giao hàng và khuyến mãi</h1></header>
+<main>
+  <section>
+    <h2>Tính phí / Tạo đơn</h2>
+    <form id="f">
+      <label for="khach">Khách hàng</label>
+      <select id="khach" data-testid="khach"></select>
+      <label for="kl">Khối lượng (kg, 0 &lt; w ≤ 30, bước 0,1)</label>
+      <input id="kl" data-testid="khoi-luong" value="2">
+      <label for="kc">Khoảng cách (km, 0 &lt; d ≤ 100)</label>
+      <input id="kc" data-testid="khoang-cach" value="8">
+      <label for="gt">Giá trị hàng (đ)</label>
+      <input id="gt" data-testid="gia-tri-don" value="250000">
+      <label for="ma">Mã giảm giá (tùy chọn)</label>
+      <input id="ma" data-testid="ma-giam-gia" placeholder="VD: FREESHIP30">
+      <label for="ngay">Ngày đặt (để trống = hôm nay)</label>
+      <input id="ngay" data-testid="ngay" type="date">
+      <button type="button" id="btnTinh" data-testid="tinh-phi">Tính phí</button>
+      <button type="button" id="btnTao" data-testid="tao-don">Tạo đơn</button>
+    </form>
+  </section>
+  <section>
+    <h2>Kết quả</h2>
+    <div id="kq" data-testid="ket-qua">Chưa tính.</div>
+  </section>
+  <section class="full">
+    <h2>Đơn giao hàng</h2>
+    <table><thead><tr><th>#</th><th>Khách</th><th>Mã</th><th>Phí gốc</th><th>Phí cuối</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+    <tbody id="ds" data-testid="ds-don"></tbody></table>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const vnd = (n) => Number(n).toLocaleString('vi-VN') + ' đ';
+const TEN = { MOI: 'Mới', DA_XAC_NHAN: 'Đã xác nhận', DANG_GIAO: 'Đang giao', DA_GIAO: 'Đã giao', DA_HUY: 'Đã hủy' };
+const TIEP = { MOI: ['DA_XAC_NHAN', 'DA_HUY'], DA_XAC_NHAN: ['DANG_GIAO', 'DA_HUY'], DANG_GIAO: ['DA_GIAO'], DA_GIAO: [], DA_HUY: [] };
+let khach = [];
+
+async function goi(url, body) {
+  const r = await fetch(url, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.loi || 'Lỗi ' + r.status);
+  return j;
+}
+function duLieu() {
+  return { khoi_luong: $('kl').value, khoang_cach: $('kc').value, gia_tri_don: $('gt').value || 0,
+           ma_giam_gia: $('ma').value || null, ngay: $('ngay').value || null };
+}
+function hienLoi(e) { $('kq').innerHTML = '<p class="loi" data-testid="thong-bao-loi"></p>'; $('kq').firstChild.textContent = e.message; }
+function hienKq(k) {
+  $('kq').innerHTML = `<table class="kq">
+    <tr><td>Phí theo khối lượng</td><td data-testid="phi-khoi-luong">${vnd(k.phi_khoi_luong)}</td></tr>
+    <tr><td>Phụ phí khoảng cách</td><td data-testid="phu-phi">${vnd(k.phu_phi_khoang_cach)}</td></tr>
+    <tr><td>Phí gốc</td><td data-testid="phi-goc">${vnd(k.phi_goc)}</td></tr>
+    <tr><td>Giảm theo hạng (${k.hang})</td><td data-testid="giam-hang">−${vnd(k.giam_hang)}</td></tr>
+    <tr><td>Giảm theo mã ${k.ma_giam_gia || ''}</td><td data-testid="giam-ma">−${vnd(k.giam_ma)}</td></tr>
+    <tr class="cuoi"><td>Phí phải trả</td><td data-testid="phi-cuoi">${vnd(k.phi_cuoi)}</td></tr></table>`;
+}
+async function taiDon() {
+  const ds = await goi('/api/don');
+  $('ds').innerHTML = '';
+  for (const d of ds) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${d.id}</td><td>${d.ma_khach}</td><td>${d.ma_giam_gia || ''}</td><td>${vnd(d.phi_goc)}</td>
+      <td>${vnd(d.phi_cuoi)}</td><td data-testid="trang-thai-${d.id}">${TEN[d.trang_thai]}</td><td></td>`;
+    for (const t of TIEP[d.trang_thai]) {
+      const b = document.createElement('button'); b.className = 'phu'; b.textContent = TEN[t];
+      b.dataset.testid = `chuyen-${d.id}-${t}`;
+      b.onclick = async () => { try { await goi(`/api/don/${d.id}/trang-thai`, { trang_thai: t }); taiDon(); } catch (e) { hienLoi(e); } };
+      tr.lastElementChild.appendChild(b);
+    }
+    $('ds').appendChild(tr);
+  }
+}
+$('btnTinh').onclick = async () => {
+  const k = khach.find((x) => x.ma === $('khach').value);
+  try { hienKq(await goi('/api/phi/tinh', { ...duLieu(), hang: k.hang })); } catch (e) { hienLoi(e); }
+};
+$('btnTao').onclick = async () => {
+  try { const d = await goi('/api/don', { ...duLieu(), ma_khach: $('khach').value });
+        $('kq').innerHTML = `<p data-testid="tao-don-ok">Đã tạo đơn #${d.id} – phí phải trả ${vnd(d.phi_cuoi)}</p>`; taiDon(); }
+  catch (e) { hienLoi(e); }
+};
+(async () => {
+  khach = await goi('/api/khach');
+  for (const k of khach) { const o = document.createElement('option'); o.value = k.ma; o.textContent = `${k.ma} – ${k.ten} (${k.hang})`; $('khach').appendChild(o); }
+  taiDon();
+})();
+</script>
+</body>
+</html>

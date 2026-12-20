@@ -1,0 +1,1146 @@
+{
+  "info": {
+    "_postman_id": "65d6f5a5-f0e3-4145-bb35-2496ff75f809",
+    "name": "ShipFee API – Nhóm 7",
+    "description": "Kiểm thử API ShipFee (R01–R06). Chạy: newman run tests/api/shipfee.postman_collection.json -e tests/api/local.postman_environment.json",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API00 Đặt lại dữ liệu mẫu",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/_reset",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "_reset"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API01 Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"trang_thai = ok\", () => pm.expect(pm.response.json().trang_thai).to.eql(\"ok\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API02 R01+R02 phí cơ bản 2 kg, 8 km",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 2,\n  \"khoang_cach\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"phi_khoi_luong = 20000\", () => pm.expect(pm.response.json().phi_khoi_luong).to.eql(20000));",
+              "pm.test(\"phu_phi_khoang_cach = 6000\", () => pm.expect(pm.response.json().phu_phi_khoang_cach).to.eql(6000));",
+              "pm.test(\"phi_goc = 26000\", () => pm.expect(pm.response.json().phi_goc).to.eql(26000));",
+              "pm.test(\"phi_cuoi = 26000\", () => pm.expect(pm.response.json().phi_cuoi).to.eql(26000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API03 R01 BVA mốc 1,0 kg",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 1.0,\n  \"khoang_cach\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"phi_khoi_luong = 15000\", () => pm.expect(pm.response.json().phi_khoi_luong).to.eql(15000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API04 R01 BVA 5,1 kg (lẻ tính tròn lên)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 5.1,\n  \"khoang_cach\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"phi_khoi_luong = 30000\", () => pm.expect(pm.response.json().phi_khoi_luong).to.eql(30000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API05 R02 BVA biên trên 100 km",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 1,\n  \"khoang_cach\": 100\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"phu_phi_khoang_cach = 270000\", () => pm.expect(pm.response.json().phu_phi_khoang_cach).to.eql(270000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API06 R02 ngoài phạm vi 100,1 km",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 1,\n  \"khoang_cach\": 100.1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"loi = Ngoài phạm vi giao hàng\", () => pm.expect(pm.response.json().loi).to.eql(\"Ngoài phạm vi giao hàng\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API07 R01 khối lượng 30,1 kg",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 30.1,\n  \"khoang_cach\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"loi = Khối lượng không hợp lệ\", () => pm.expect(pm.response.json().loi).to.eql(\"Khối lượng không hợp lệ\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API08 R01 khối lượng dạng chữ \"2,5\"",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": \"2,5\",\n  \"khoang_cach\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"loi = Dữ liệu không phải số\", () => pm.expect(pm.response.json().loi).to.eql(\"Dữ liệu không phải số\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API09 R03 hạng Kim cương",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"KIM_CUONG\",\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 2,\n  \"khoang_cach\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"giam_hang = 3900\", () => pm.expect(pm.response.json().giam_hang).to.eql(3900));",
+              "pm.test(\"phi_cuoi = 22000\", () => pm.expect(pm.response.json().phi_cuoi).to.eql(22000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API10 R04 mã FREESHIP30",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 250000,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 5,\n  \"khoang_cach\": 30,\n  \"ma_giam_gia\": \"FREESHIP30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"phi_goc = 85000\", () => pm.expect(pm.response.json().phi_goc).to.eql(85000));",
+              "pm.test(\"giam_ma = 30000\", () => pm.expect(pm.response.json().giam_ma).to.eql(30000));",
+              "pm.test(\"phi_cuoi = 55000\", () => pm.expect(pm.response.json().phi_cuoi).to.eql(55000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API11 R04 mã hết hạn HETHAN01",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 2,\n  \"khoang_cach\": 8,\n  \"ma_giam_gia\": \"HETHAN01\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"loi = Mã giảm giá đã hết hạn\", () => pm.expect(pm.response.json().loi).to.eql(\"Mã giảm giá đã hết hạn\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API12 R04 mã đúng ngày hết hạn 31/12",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 250000,\n  \"ngay\": \"2026-12-31\",\n  \"khoi_luong\": 5,\n  \"khoang_cach\": 30,\n  \"ma_giam_gia\": \"FREESHIP30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"giam_ma = 30000\", () => pm.expect(pm.response.json().giam_ma).to.eql(30000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API13 R04 sai định dạng (chữ thường)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"DONG\",\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 2,\n  \"khoang_cach\": 8,\n  \"ma_giam_gia\": \"freeship30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"loi = Mã giảm giá không đúng định dạng\", () => pm.expect(pm.response.json().loi).to.eql(\"Mã giảm giá không đúng định dạng\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API14 R05 trần 50% (Vàng + FREESHIP30)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hang\": \"VANG\",\n  \"gia_tri_don\": 250000,\n  \"ngay\": \"2026-12-20\",\n  \"khoi_luong\": 4,\n  \"khoang_cach\": 25,\n  \"ma_giam_gia\": \"FREESHIP30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"phi_goc = 70000\", () => pm.expect(pm.response.json().phi_goc).to.eql(70000));",
+              "pm.test(\"tong_giam = 35000\", () => pm.expect(pm.response.json().tong_giam).to.eql(35000));",
+              "pm.test(\"phi_cuoi = 35000\", () => pm.expect(pm.response.json().phi_cuoi).to.eql(35000));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API15 R06 tạo đơn KH02 + FREESHIP30",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/don",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "don"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ma_khach\": \"KH02\",\n  \"khoi_luong\": 5,\n  \"khoang_cach\": 30,\n  \"gia_tri_don\": 250000,\n  \"ma_giam_gia\": \"FREESHIP30\",\n  \"ngay\": \"2026-12-20\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"trang_thai = MOI\", () => pm.expect(pm.response.json().trang_thai).to.eql(\"MOI\"));",
+              "pm.test(\"phi_cuoi = 51000\", () => pm.expect(pm.response.json().phi_cuoi).to.eql(51000));",
+              "pm.collectionVariables.set(\"idDon\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API16 R04.4 dùng mã trừ 1 lượt",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/ma/FREESHIP30",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ma",
+            "FREESHIP30"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"luot_con = 99\", () => pm.expect(pm.response.json().luot_con).to.eql(99));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API17 R06 Mới → Đã xác nhận",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/don/{{idDon}}/trang-thai",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "don",
+            "{{idDon}}",
+            "trang-thai"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trang_thai\": \"DA_XAC_NHAN\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"trang_thai = DA_XAC_NHAN\", () => pm.expect(pm.response.json().trang_thai).to.eql(\"DA_XAC_NHAN\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API18 R06 hủy khi Đã xác nhận",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/don/{{idDon}}/trang-thai",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "don",
+            "{{idDon}}",
+            "trang-thai"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trang_thai\": \"DA_HUY\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"trang_thai = DA_HUY\", () => pm.expect(pm.response.json().trang_thai).to.eql(\"DA_HUY\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API19 R06.3 hủy đơn hoàn lại lượt mã",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/ma/FREESHIP30",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ma",
+            "FREESHIP30"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"luot_con = 100\", () => pm.expect(pm.response.json().luot_con).to.eql(100));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API20 R06 tạo đơn 2 để giao",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/don",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "don"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ma_khach\": \"KH01\",\n  \"khoi_luong\": 1,\n  \"khoang_cach\": 3,\n  \"gia_tri_don\": 0,\n  \"ngay\": \"2026-12-20\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 201\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"idDon2\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API21 R06 Mới → Đã xác nhận (đơn 2)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/don/{{idDon2}}/trang-thai",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "don",
+            "{{idDon2}}",
+            "trang-thai"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trang_thai\": \"DA_XAC_NHAN\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API22 R06 Đã xác nhận → Đang giao",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/don/{{idDon2}}/trang-thai",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "don",
+            "{{idDon2}}",
+            "trang-thai"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trang_thai\": \"DANG_GIAO\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"trang_thai = DANG_GIAO\", () => pm.expect(pm.response.json().trang_thai).to.eql(\"DANG_GIAO\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API23 R06 không được hủy khi Đang giao",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/don/{{idDon2}}/trang-thai",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "don",
+            "{{idDon2}}",
+            "trang-thai"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trang_thai\": \"DA_HUY\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"loi = Không thể chuyển từ DANG_GIAO sang DA_HUY\", () => pm.expect(pm.response.json().loi).to.eql(\"Không thể chuyển từ DANG_GIAO sang DA_HUY\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API24 R06 Đang giao → Đã giao",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/don/{{idDon2}}/trang-thai",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "don",
+            "{{idDon2}}",
+            "trang-thai"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"trang_thai\": \"DA_GIAO\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"trang_thai = DA_GIAO\", () => pm.expect(pm.response.json().trang_thai).to.eql(\"DA_GIAO\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API25 khách không tồn tại",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/don",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "don"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ma_khach\": \"KH99\",\n  \"khoi_luong\": 1,\n  \"khoang_cach\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"loi = Khách hàng không tồn tại\", () => pm.expect(pm.response.json().loi).to.eql(\"Khách hàng không tồn tại\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "idDon",
+      "value": ""
+    },
+    {
+      "key": "idDon2",
+      "value": ""
+    }
+  ]
+}

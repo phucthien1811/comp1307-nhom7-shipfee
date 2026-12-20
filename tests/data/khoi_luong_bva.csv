@@ -1,0 +1,20 @@
+ma,khoi_luong,mong_doi,ghi_chu
+KL01,0,LOI,BVA biên dưới ngoài (0)
+KL02,0.1,15000,BVA biên dưới trong (0 + δ)
+KL03,0.9,15000,BVA mốc 1 kg – δ
+KL04,1.0,15000,BVA mốc 1 kg
+KL05,1.1,20000,BVA mốc 1 kg + δ
+KL06,2.9,20000,BVA mốc 3 kg – δ
+KL07,3.0,20000,BVA mốc 3 kg
+KL08,3.1,25000,BVA mốc 3 kg + δ
+KL09,4.9,25000,BVA mốc 5 kg – δ
+KL10,5.0,25000,BVA mốc 5 kg
+KL11,5.1,30000,BVA mốc 5 kg + δ (0,1 kg vượt tính tròn lên 1 kg)
+KL12,6.0,30000,EP lớp > 5 kg (vượt đúng 1 kg)
+KL13,6.1,35000,EP lớp > 5 kg (vượt 1,1 kg → 2 kg)
+KL14,29.9,150000,BVA biên trên – δ
+KL15,30.0,150000,BVA biên trên
+KL16,30.1,LOI,BVA biên trên ngoài
+KL17,-1,LOI,EP số âm
+KL18,2.55,LOI,EP sai bước 0,1 kg
+KL19,abc,LOI,EP không phải số

@@ -3,6 +3,8 @@
 Mỗi ca: mã, tiêu đề, yêu cầu, ưu tiên, kỹ thuật, tiền điều kiện, dữ liệu, các bước, kết quả mong đợi (từ đặc tả),
 và phần 'kt' để script thực thi gọi API rồi so sánh (status, các trường JSON mong đợi).
 """
+import json
+
 NGAY = "2026-12-20"
 TC = []
 
@@ -191,4 +193,13 @@ ca("TC64", "Mã 1 lượt: dùng lần 2 bị từ chối", "R04.4", "TB", "Chuy
    {"m": "POST", "p": "/api/don", "b": {**DON2, "ma_giam_gia": "MOTLUOT1"}, "s": 422, "f": {"loi": "Mã giảm giá đã hết lượt sử dụng"},
     "tao": ("don4", {**DON2, "ma_giam_gia": "MOTLUOT1"})}, buoc="1. Tạo đơn KH01 với MOTLUOT1\n2. Tạo thêm 1 đơn giống hệt")
 
-assert len(TC) == 64 and len({t["ma"] for t in TC}) == 64
+# ---------- Bổ sung sau 2 phiên kiểm thử thăm dò (lỗi thật, không phải lỗi cài) ----------
+for ma, v, td in [("TC65", "NaN", 'Khối lượng "NaN" không làm hệ thống lỗi 500'),
+                  ("TC66", True, "Khối lượng kiểu boolean true bị từ chối"),
+                  ("TC67", None, "Thiếu khối lượng (null) – thông báo tiếng Việt")]:
+    ca(ma, td, "R01.1", "TB", "Kiểm thử thăm dò / đoán lỗi (NFR02)", f"khoi_luong={json.dumps(v)}; khoang_cach=3",
+       'HTTP 422; {"loi": "Dữ liệu không phải số"}',
+       {"m": "POST", "p": "/api/phi/tinh", "b": tinh(khoi_luong=v), "s": 422, "f": {"loi": "Dữ liệu không phải số"}},
+       buoc="Postman POST /api/phi/tinh với body JSON như cột Dữ liệu")
+
+assert len(TC) == 67 and len({t["ma"] for t in TC}) == 67

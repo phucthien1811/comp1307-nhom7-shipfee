@@ -23,7 +23,7 @@ from tools.ca_kiem_thu import TC  # noqa: E402
 
 nhan = sys.argv[1] if len(sys.argv) > 1 else __version__
 ra = Path(sys.argv[2] if len(sys.argv) > 2 else GOC / "reports" / f"thuc_thi_{nhan}.json")
-c = TestClient(app)
+c = TestClient(app, raise_server_exceptions=False)   # lỗi 500 được ghi nhận là Fail
 c.post("/api/_reset")
 bien = {}
 kq = []

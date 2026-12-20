@@ -1131,6 +1131,138 @@
           }
         }
       ]
+    },
+    {
+      "name": "API26 NFR02 khối lượng \"NaN\" không gây lỗi 500",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"khoi_luong\": \"NaN\",\n  \"khoang_cach\": 3,\n  \"hang\": \"DONG\",\n  \"ngay\": \"2026-12-20\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"loi = Dữ liệu không phải số\", () => pm.expect(pm.response.json().loi).to.eql(\"Dữ liệu không phải số\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API27 R01.1 khối lượng true (boolean)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"khoi_luong\": true,\n  \"khoang_cach\": 3,\n  \"hang\": \"DONG\",\n  \"ngay\": \"2026-12-20\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"loi = Dữ liệu không phải số\", () => pm.expect(pm.response.json().loi).to.eql(\"Dữ liệu không phải số\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API28 NFR02 khối lượng null – thông báo tiếng Việt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"khoi_luong\": null,\n  \"khoang_cach\": 3,\n  \"hang\": \"DONG\",\n  \"ngay\": \"2026-12-20\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/phi/tinh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "phi",
+            "tinh"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mã trạng thái 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"loi = Dữ liệu không phải số\", () => pm.expect(pm.response.json().loi).to.eql(\"Dữ liệu không phải số\"));"
+            ]
+          }
+        }
+      ]
     }
   ],
   "variable": [

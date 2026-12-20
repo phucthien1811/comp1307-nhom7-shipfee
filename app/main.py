@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, StrictFloat, StrictInt, StrictStr
 
@@ -40,6 +41,18 @@ class YeuCauTrangThai(BaseModel):
 @app.exception_handler(LoiNghiepVu)
 async def _loi_nghiep_vu(_: Request, e: LoiNghiepVu):
     return JSONResponse(status_code=422, content={"loi": str(e)})
+
+
+TRUONG_SO = {"khoi_luong", "khoang_cach", "gia_tri_don"}
+
+
+@app.exception_handler(RequestValidationError)
+async def _du_lieu_sai(_: Request, e: RequestValidationError):
+    """NFR02 – mọi dữ liệu sai đều trả 422 với thông báo tiếng Việt ở trường "loi"."""
+    loc = e.errors()[0].get("loc", ()) if e.errors() else ()
+    truong = next((str(x) for x in loc if str(x) not in ("body",)), "")
+    thong_bao = "Dữ liệu không phải số" if truong in TRUONG_SO else f"Thiếu hoặc sai dữ liệu: {truong or 'nội dung yêu cầu'}"
+    return JSONResponse(status_code=422, content={"loi": thong_bao, "truong": truong})
 
 
 @app.exception_handler(KeyError)

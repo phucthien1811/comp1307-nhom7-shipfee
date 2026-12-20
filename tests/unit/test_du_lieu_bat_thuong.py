@@ -23,3 +23,17 @@ def test_khoang_cach_nan():
 def test_khoi_luong_boolean(v):
     with pytest.raises(LoiNghiepVu, match="Dữ liệu không phải số"):
         tinh_phi_khoi_luong(v)
+
+
+@pytest.fixture
+def api(csdl_tam, monkeypatch):
+    monkeypatch.setenv("SHIPFEE_ENV", "test")
+    from app.main import app
+    return TestClient(app, raise_server_exceptions=False)
+
+
+@pytest.mark.parametrize("v", ["NaN", True, None])
+def test_api_du_lieu_bat_thuong_tra_422_tieng_viet(api, v):
+    r = api.post("/api/phi/tinh", json={"khoi_luong": v, "khoang_cach": 3, "hang": "DONG", "ngay": "2026-12-20"})
+    assert r.status_code == 422
+    assert r.json()["loi"] == "Dữ liệu không phải số"

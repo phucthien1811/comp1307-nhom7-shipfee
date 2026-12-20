@@ -4,7 +4,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, StrictFloat, StrictInt, StrictStr
 
 from app import __version__, db, dich_vu
 from app.loi import LoiNghiepVu
@@ -12,7 +12,7 @@ from app.loi import LoiNghiepVu
 app = FastAPI(title="ShipFee", version=__version__)
 db.khoi_tao()
 
-So = float | int | str
+So = StrictFloat | StrictInt | StrictStr          # không tự đổi true/false thành 1/0
 
 
 class YeuCauTinhPhi(BaseModel):

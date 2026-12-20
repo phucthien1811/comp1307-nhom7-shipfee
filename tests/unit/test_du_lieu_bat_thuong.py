@@ -17,3 +17,9 @@ def test_khoi_luong_khong_huu_han(v):
 def test_khoang_cach_nan():
     with pytest.raises(LoiNghiepVu, match="Dữ liệu không phải số"):
         tinh_phu_phi_khoang_cach("NaN")
+
+
+@pytest.mark.parametrize("v", [True, False])
+def test_khoi_luong_boolean(v):
+    with pytest.raises(LoiNghiepVu, match="Dữ liệu không phải số"):
+        tinh_phi_khoi_luong(v)

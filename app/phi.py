@@ -8,6 +8,8 @@ KC_TOI_DA = Decimal("100")
 
 
 def _so(x) -> Decimal:
+    if isinstance(x, bool):                      # true/false không phải số (Issue: khối lượng true)
+        raise LoiNghiepVu("Dữ liệu không phải số")
     try:
         d = Decimal(str(x))
     except Exception as e:  # chuỗi không phải số

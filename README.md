@@ -28,10 +28,10 @@ ShipFee tính phí giao hàng theo **khối lượng (R01)** và **khoảng các
 
 ```
 app/                  mã ứng dụng (phi.py – R01/R02, giam_gia.py – R03–R05, trang_thai.py – R06)
-tests/unit/           79 kiểm thử đơn vị pytest (tham số hóa EP/BVA, bảng quyết định, chuyển trạng thái)
-tests/api/            collection Postman 26 kịch bản API + môi trường local (chạy bằng Newman)
+tests/unit/           89 kiểm thử đơn vị pytest (tham số hóa EP/BVA, bảng quyết định, chuyển trạng thái)
+tests/api/            collection Postman 29 kịch bản API + môi trường local (chạy bằng Newman)
 tests/data/           CSV dữ liệu BVA cho khối lượng và khoảng cách
-tools/                64 ca kiểm thử hệ thống (ca_kiem_thu.py) + script thực thi ghi kết quả (thuc_thi.py)
+tools/                67 ca kiểm thử hệ thống (ca_kiem_thu.py) + script thực thi ghi kết quả (thuc_thi.py)
 docs/                 đặc tả, kế hoạch, hồ sơ Excel, báo cáo
 .github/workflows/    CI: unit-tests (pytest + coverage) và api-tests (Newman) mỗi push / pull request
 .github/ISSUE_TEMPLATE/  mẫu báo cáo lỗi
@@ -57,15 +57,23 @@ set SHIPFEE_ENV=test                    # Linux/macOS: export SHIPFEE_ENV=test
 uvicorn app.main:app --port 8000
 npx newman run tests/api/shipfee.postman_collection.json -e tests/api/local.postman_environment.json
 
-# 4) Thực thi 64 ca kiểm thử hệ thống và ghi kết quả thực tế ra JSON
+# 4) Thực thi 67 ca kiểm thử hệ thống và ghi kết quả thực tế ra JSON
 python tools/thuc_thi.py v0.2 reports/thuc_thi_v0.2.json
 ```
 
 Trên Windows có thể chạy tất cả bằng một lệnh: `powershell -ExecutionPolicy Bypass -File tools\chay_tat_ca.ps1`.
 
-## Kết quả
+## Kết quả hiện tại (v0.2.0)
 
-Bản đầu tiên v0.1.0 – kết quả chạy kiểm thử và lỗi phát hiện được ghi trên tab **Actions** và **Issues**.
+| Bộ kiểm thử | Kết quả |
+|---|---|
+| Kiểm thử đơn vị (pytest) | 89/89 đạt; bao phủ nhánh `phi.py` 100 %, `giam_gia.py` 100 %, `trang_thai.py` 100 % |
+| Kiểm thử API (Newman) | 29 request, 64 assertion, 0 lỗi |
+| Ca kiểm thử hệ thống TC01–TC67 | 67 Pass / 0 Fail |
+
+Bản v0.1.0 chứa **6 lỗi cài có chủ đích** (để minh họa quy trình báo lỗi – sửa lỗi – kiểm thử hồi quy, theo mục 12
+hướng dẫn tiểu luận). Ngoài ra 2 phiên kiểm thử thăm dò tìm thêm **3 lỗi thật** (NaN gây HTTP 500, nhận `true` như 1 kg,
+thông báo lỗi tiếng Anh khi thiếu dữ liệu). Danh sách và kết quả trước/sau: [`docs/LoiCaiCoChuDich.md`](docs/LoiCaiCoChuDich.md) và tab Issues.
 
 ## Quy ước
 

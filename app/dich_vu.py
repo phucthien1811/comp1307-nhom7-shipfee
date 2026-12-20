@@ -60,6 +60,6 @@ def doi_trang_thai(id_: int, trang_thai: str) -> dict:
         raise KeyError("Không tìm thấy đơn")
     moi = chuyen_trang_thai(don["trang_thai"], trang_thai)
     db.cap_nhat_trang_thai(id_, moi)
-    if moi == DA_HUY and don["trang_thai"] == MOI and don["ma_giam_gia"]:              # R06.3: hủy đơn hoàn 1 lượt mã
+    if moi == DA_HUY and don["ma_giam_gia"]:              # R06.3: hủy đơn hoàn 1 lượt mã
         db.doi_luot_ma(don["ma_giam_gia"], +1)
     return db.lay_don(id_)

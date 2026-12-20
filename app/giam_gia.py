@@ -52,7 +52,7 @@ def ap_dung_giam_gia(phi_goc: int, hang: str, ma: MaGiamGia | None, gia_tri_don:
         else:
             giam_ma = min(phi_sau_hang * ma.gia_tri // 100, ma.tran)    # (13) R04.7
     tong_giam = giam_hang + giam_ma                                     # (14)
-    if ma is not None and ma.loai == "PHAN_TRAM" and tong_giam > phi_goc // 2:  # (15) R05.2 trần 50%
+    if tong_giam > phi_goc // 2:                                        # (15) R05.2 trần 50%
         tong_giam = phi_goc // 2                                        # (16)
         giam_ma = tong_giam - giam_hang
     phi_cuoi = max(0, lam_tron_nghin(phi_goc - tong_giam))              # (17) R05.3

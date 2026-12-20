@@ -28,7 +28,7 @@ def tinh_phi_khoi_luong(khoi_luong) -> int:
         return 20_000
     if w <= 5:                                              # R01.4
         return 25_000
-    return 25_000 + 5_000 * int(w - 5)            # R01.5: phần lẻ tính tròn lên 1 kg
+    return 25_000 + 5_000 * _lam_tron_len(w - 5)            # R01.5: phần lẻ tính tròn lên 1 kg
 
 
 def tinh_phu_phi_khoang_cach(khoang_cach) -> int:

@@ -2,6 +2,7 @@
 # Cách chạy (PowerShell, tại thư mục gốc của kho):  powershell -ExecutionPolicy Bypass -File tools\chay_tat_ca.ps1
 $ErrorActionPreference = 'Continue'
 $env:PYTHONIOENCODING = "utf-8"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $Goc = Split-Path $PSScriptRoot -Parent
 Set-Location $Goc
 New-Item -ItemType Directory -Force -Path reports | Out-Null

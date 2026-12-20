@@ -22,7 +22,7 @@ def tinh_phi_khoi_luong(khoi_luong) -> int:
     w = _so(khoi_luong)
     if not (0 < w <= KL_TOI_DA) or (w * 10) % 1 != 0:      # R01.1: 0 < w ≤ 30, bước 0,1 kg
         raise LoiNghiepVu("Khối lượng không hợp lệ")
-    if w < 1:                                               # R01.2
+    if w <= 1:                                              # R01.2
         return 15_000
     if w <= 3:                                              # R01.3
         return 20_000

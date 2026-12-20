@@ -33,7 +33,7 @@ def tinh_phi_khoi_luong(khoi_luong) -> int:
 
 def tinh_phu_phi_khoang_cach(khoang_cach) -> int:
     d = _so(khoang_cach)
-    if not (0 < d < KC_TOI_DA):                            # R02.1
+    if not (0 < d <= KC_TOI_DA):                            # R02.1
         raise LoiNghiepVu("Ngoài phạm vi giao hàng")
     if d <= 5:                                              # R02.2
         return 0

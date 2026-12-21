@@ -1,5 +1,5 @@
 """Ghép các quy tắc R01–R06 thành nghiệp vụ tính phí, tạo đơn, chuyển trạng thái."""
-from datetime import date
+from datetime import date, datetime
 
 from app import db
 from app.giam_gia import TY_LE_HANG, ap_dung_giam_gia, chuan_hoa_ma
@@ -41,7 +41,8 @@ def tinh_phi(khoi_luong, khoang_cach, hang: str, gia_tri_don=0, ma_giam_gia: str
     return {**co_ban, **giam, "hang": hang, "ma_giam_gia": ma.ma if ma else None}
 
 
-def tao_don(ma_khach: str, khoi_luong, khoang_cach, gia_tri_don, ma_giam_gia: str | None = None, ngay: str | None = None) -> dict:
+def tao_don(ma_khach: str, khoi_luong, khoang_cach, gia_tri_don, ma_giam_gia: str | None = None, ngay: str | None = None,
+            giao_hang: dict | None = None) -> dict:
     kh = db.lay_khach(ma_khach)
     if kh is None:
         raise LoiNghiepVu("Khách hàng không tồn tại")
@@ -51,6 +52,10 @@ def tao_don(ma_khach: str, khoi_luong, khoang_cach, gia_tri_don, ma_giam_gia: st
     id_ = db.them_don({"ma_khach": ma_khach, "khoi_luong": str(khoi_luong), "khoang_cach": str(khoang_cach),
                        "gia_tri_don": _so_tien(gia_tri_don), "ma_giam_gia": kq["ma_giam_gia"], "phi_goc": kq["phi_goc"],
                        "tong_giam": kq["tong_giam"], "phi_cuoi": kq["phi_cuoi"], "trang_thai": MOI})
+    luc = datetime.now().isoformat(timespec="seconds")
+    db.ghi_lich_su(id_, MOI, luc)                         # nhật ký trạng thái cho giao diện (không đổi nghiệp vụ)
+    if giao_hang:
+        db.luu_giao_hang(id_, giao_hang, luc)
     return db.lay_don(id_)
 
 
@@ -60,6 +65,7 @@ def doi_trang_thai(id_: int, trang_thai: str) -> dict:
         raise KeyError("Không tìm thấy đơn")
     moi = chuyen_trang_thai(don["trang_thai"], trang_thai)
     db.cap_nhat_trang_thai(id_, moi)
+    db.ghi_lich_su(id_, moi, datetime.now().isoformat(timespec="seconds"))
     if moi == DA_HUY and don["ma_giam_gia"]:              # R06.3: hủy đơn hoàn 1 lượt mã
         db.doi_luot_ma(don["ma_giam_gia"], +1)
     return db.lay_don(id_)

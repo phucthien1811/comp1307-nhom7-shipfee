@@ -22,13 +22,20 @@ ShipFee tính phí giao hàng theo **khối lượng (R01)** và **khoảng các
 Đặc tả đầy đủ: [`docs/DacTaYeuCau.md`](docs/DacTaYeuCau.md).
 
 - Python 3.12, FastAPI, SQLite; giao diện web một trang tại `/`.
-- REST API: `POST /api/phi/tinh`, `POST /api/don`, `POST /api/don/{id}/trang-thai`, `GET /api/ma/{ma}`, `GET /api/khach`, `GET /api/health`.
+- **v0.3.0 – giao diện mới** (React 18 + Ant Design 5, mã nguồn ở `frontend/`, bản build sẵn ở `app/static/ui/`):
+  đăng nhập, tổng quan, tạo đơn 3 bước có báo giá tức thì, đơn hàng của tôi (theo dõi hành trình), kho mã giảm giá,
+  hạng thành viên, bảng giá; tài khoản nhân viên có trang **Điều phối đơn** để chuyển trạng thái.
+  Trang một màn hình cũ (dùng ở vòng kiểm thử v0.1.0/v0.2.0) vẫn ở `/co-ban`.
+- Tài khoản demo (dữ liệu giả), mật khẩu chung `123456`: `kh01` (Đồng), `kh02` (Bạc), `kh03` (Vàng), `kh04` (Kim cương), `nhanvien`.
+- REST API: `POST /api/phi/tinh`, `POST /api/don`, `POST /api/don/{id}/trang-thai`, `GET /api/ma/{ma}`, `GET /api/khach`, `GET /api/health`; thêm cho giao diện: `POST /api/dang-nhap`, `GET /api/toi`, `POST /api/dang-xuat`,
+  `GET /api/ma`, `GET /api/don/cua-toi`, `POST /api/don/dat`, `GET /api/don/{id}/chi-tiet` (các API cũ giữ nguyên, không cần đăng nhập).
 
 ## Cấu trúc kho
 
 ```
+frontend/             mã nguồn giao diện React + Ant Design (build ra app/static/ui)
 app/                  mã ứng dụng (phi.py – R01/R02, giam_gia.py – R03–R05, trang_thai.py – R06)
-tests/unit/           89 kiểm thử đơn vị pytest (tham số hóa EP/BVA, bảng quyết định, chuyển trạng thái)
+tests/unit/           98 kiểm thử đơn vị pytest (tham số hóa EP/BVA, bảng quyết định, chuyển trạng thái)
 tests/api/            collection Postman 29 kịch bản API + môi trường local (chạy bằng Newman)
 tests/data/           CSV dữ liệu BVA cho khối lượng và khoảng cách
 tools/                67 ca kiểm thử hệ thống (ca_kiem_thu.py) + script thực thi ghi kết quả (thuc_thi.py)
@@ -46,8 +53,11 @@ python -m venv .venv
 .venv\Scripts\activate                  # Windows   (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements-dev.txt
 
-# 1) Chạy ứng dụng – mở http://127.0.0.1:8000
+# 1) Chạy ứng dụng – mở http://127.0.0.1:8000 (giao diện đã build sẵn, KHÔNG cần Node)
 uvicorn app.main:app --reload
+
+# (chỉ khi sửa giao diện) build lại frontend vào app/static/ui
+cd frontend && npm install && npm run build && cd ..
 
 # 2) Kiểm thử đơn vị + bao phủ nhánh (báo cáo HTML ở reports/htmlcov/index.html)
 pytest --cov=app --cov-branch --cov-report=term --cov-report=html:reports/htmlcov

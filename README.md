@@ -81,6 +81,8 @@ Trên Windows có thể chạy tất cả bằng một lệnh: `powershell -Exec
 | Kiểm thử API (Newman) | 29 request, 64 assertion, 0 lỗi |
 | Ca kiểm thử hệ thống TC01–TC67 | 67 Pass / 0 Fail |
 
+Bản v0.3.0 chạy hồi quy ngày 21/12/2026: 98/98 kiểm thử đơn vị, 64/64 assertion API, 67/67 ca hệ thống.
+
 Bản v0.1.0 chứa **6 lỗi cài có chủ đích** (để minh họa quy trình báo lỗi – sửa lỗi – kiểm thử hồi quy, theo mục 12
 hướng dẫn tiểu luận). Ngoài ra 2 phiên kiểm thử thăm dò tìm thêm **3 lỗi thật** (NaN gây HTTP 500, nhận `true` như 1 kg,
 thông báo lỗi tiếng Anh khi thiếu dữ liệu). Danh sách và kết quả trước/sau: [`docs/LoiCaiCoChuDich.md`](docs/LoiCaiCoChuDich.md) và tab Issues.

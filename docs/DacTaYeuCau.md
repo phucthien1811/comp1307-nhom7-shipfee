@@ -50,3 +50,4 @@
 | 5 | Hủy khi "Đang giao" được không? | Không (R06.2). |
 | 6 | Trần 50 % chỉ áp với mã % hay mọi loại mã? | Mọi loại mã (R05.2). |
 | 7 | Hủy ở "Đã xác nhận" có hoàn lượt mã không? | Có, ở mọi trạng thái được phép hủy (R06.3). |
+| 8 | Giá trị đơn nhập số lẻ (250.000,9 đ) xử lý thế nào? (phát sinh từ phiên thăm dò 2) | Chưa thống nhất; bản hiện tại cắt phần lẻ, ghi vào rủi ro còn lại. |
